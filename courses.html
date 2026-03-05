@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses | Excellence Ayurveda Academy</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,FILL@0..1&display=swap" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4b7c5a',
+            'primary-dark': '#3a6147',
+            'sage': '#a8c4b2',
+            'cream': '#f8f9f5',
+            'bg-light': '#fdfdfc',
+            'bg-dark': '#111714',
+          },
+          fontFamily: { display: ['Manrope', 'sans-serif'] },
+          screens: { 'xs': '475px' },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Manrope', sans-serif; }
+    #mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #mobile-menu.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="bg-cream dark:bg-bg-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     HEADER – same as ejournal / gallery
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<nav class="fixed top-0 left-0 right-0 z-[100] bg-white dark:bg-slate-900 border-b border-primary/10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="flex items-center gap-3 group cursor-pointer">
+      <div class="flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+        <img 
+          src="./photos/logo-no-bg.png" 
+          alt="Excellence Ayurveda Academy Logo" 
+          class="h-10 w-auto sm:h-12 object-contain"
+        />
+      </div>
+      <div class="flex flex-col">
+        <h1 class="text-xl sm:text-2xl font-black tracking-tighter text-primary leading-none">
+          Excellence
+        </h1>
+        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400 mt-1">
+          Ayurveda Academy
+        </span>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-8">
+    <a class="text-sm font-semibold hover:text-primary transition-colors" href="./index.html">Home</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./gallery.html">Gallery</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./ejournal.html">Ejournal</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./courses.html">Courses</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./doctors.html">Econsultation</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./contact.html">Contact Us</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <button id="menu-toggle" class="lg:hidden text-primary p-2 focus:outline-none z-[120]">
+        <span id="menu-icon" class="material-symbols-outlined text-3xl transition-transform duration-300">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu – same behavior as ejournal -->
+  <div id="mobile-menu" class="fixed inset-0 w-full h-screen bg-white dark:bg-slate-900 z-[110] flex flex-col p-8 pt-28 pointer-events-none opacity-0 translate-x-full transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]">
+    <nav class="flex flex-col gap-6">
+      <a class="text-2xl font-black text-slate-900 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./index.html">
+                Home <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-900 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./gallery.html">
+                Gallery <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-800 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./ejournal.html">
+                Ejournal <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-800 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./courses.html">
+                Courses <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-800 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./doctors.html">
+                Econsultation <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-800 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./contact.html">
+                Contact Us <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+    </nav>
+    
+    <div class="mt-auto py-12 text-center sm:text-left">
+      <p class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-2">Heritage Partner</p>
+      <p class="text-base text-slate-500 font-semibold italic">Satyam Ayurvedics</p>
+      <p class="text-slate-400 text-xs mt-1 uppercase tracking-wider">Quality Since 1958</p>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu script – same as ejournal -->
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+
+  if (menuToggle && mobileMenu && menuIcon) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+
+      if (isOpen) {
+        mobileMenu.classList.remove('pointer-events-none', 'opacity-0', 'translate-x-full');
+        mobileMenu.classList.add('opacity-100', 'translate-x-0');
+        menuIcon.style.transform = 'rotate(90deg)';
+        setTimeout(() => { menuIcon.textContent = 'close'; }, 150);
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileMenu.classList.add('opacity-0', 'translate-x-full');
+        mobileMenu.classList.remove('opacity-100', 'translate-x-0');
+        setTimeout(() => { mobileMenu.classList.add('pointer-events-none'); }, 500);
+        menuIcon.style.transform = 'rotate(0deg)';
+        setTimeout(() => { menuIcon.textContent = 'menu'; }, 150);
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileMenu.classList.add('opacity-0', 'translate-x-full');
+        setTimeout(() => { mobileMenu.classList.add('pointer-events-none'); }, 500);
+        menuIcon.textContent = 'menu';
+        menuIcon.style.transform = 'rotate(0deg)';
+        document.body.style.overflow = 'auto';
+      });
+    });
+  }
+</script>
+
+<!-- Main Content -->
+<main class="pt-24 md:pt-20 pb-16 md:pb-24">
+
+  <!-- Hero -->
+  <section class="relative py-16 md:py-24 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block px-4 py-1.5 mb-6 text-xs font-black tracking-widest text-primary uppercase bg-primary/10 rounded-full">
+        Start Your Healing Journey
+      </span>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-6 md:mb-8">
+        Timeless <span class="text-primary">Ayurvedic Wisdom</span><br class="sm:hidden"/> for Modern Life
+      </h1>
+      <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-10">
+        Expert-led online courses designed to help you integrate authentic Ayurveda into daily life and professional practice.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#catalog" class="bg-primary text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-primary-dark transition">
+          Browse Courses
+        </a>
+        <a href="#" class="border-2 border-primary text-primary px-8 py-4 rounded-full font-bold hover:bg-primary/10 transition">
+          Download Brochure
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course Catalog -->
+  <section id="catalog" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16">
+    <h2 class="text-3xl md:text-4xl font-black text-center mb-10 md:mb-16">
+      Our <span class="text-primary">Courses</span>
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+      
+      <!-- Course 1 -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-primary/10 hover:border-primary/30 group">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=800" alt="Panchakarma" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+          <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Beginner</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Introduction to Panchakarma</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">
+            Learn the five classical detoxification therapies and how to apply them safely.
+          </p>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary">schedule</span> 8 weeks</span>
+            <span class="font-bold text-primary">₹ 12,900</span>
+          </div>
+          <button class="w-full py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary-dark transition">
+            Enroll Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-primary/10 hover:border-primary/30 group">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=800" alt="Ayurvedic Nutrition" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+          <div class="absolute top-4 left-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Intermediate</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Ayurvedic Nutrition & Meal Planning</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">
+            Understand food as medicine – seasonal menus, six tastes, food combining.
+          </p>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary">schedule</span> 10 weeks</span>
+            <span class="font-bold text-primary">₹ 15,900</span>
+          </div>
+          <button class="w-full py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary-dark transition">
+            Enroll Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-primary/10 hover:border-primary/30 group">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=800" alt="Marma Therapy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+          <div class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">Advanced</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Marma Therapy Certification</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">
+            Vital energy points – theory, location, therapeutic applications and safety.
+          </p>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary">schedule</span> 16 weeks</span>
+            <span class="font-bold text-primary">₹ 28,500</span>
+          </div>
+          <button class="w-full py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary-dark transition">
+            Enroll Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Course 4 -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-primary/10 hover:border-primary/30 group">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=800" alt="Dinacharya" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+          <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Beginner</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Daily Routine – Dinacharya</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">
+            Build powerful daily habits based on Ayurvedic principles for lasting energy.
+          </p>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary">schedule</span> 4 weeks</span>
+            <span class="font-bold text-primary">₹ 6,900</span>
+          </div>
+          <button class="w-full py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary-dark transition">
+            Enroll Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Course 5 -->
+      <!-- <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-primary/10 hover:border-primary/30 group">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1512941675423-6b1e6a25f269?w=800" alt="Herbal Formulations" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+          <div class="absolute top-4 left-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Intermediate</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Ayurvedic Herbal Formulations</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">
+            Classical and modern preparations – churnas, tailams, ghrutas, asavas.
+          </p>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary">schedule</span> 12 weeks</span>
+            <span class="font-bold text-primary">₹ 19,900</span>
+          </div>
+          <button class="w-full py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary-dark transition">
+            Enroll Now
+          </button>
+        </div>
+      </div> -->
+
+      <!-- Course 6 -->
+      <!-- <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-primary/10 hover:border-primary/30 group">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1606890658317-7d14490dcd4d?w=800" alt="Prakriti" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+          <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">All Levels</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Know Your Prakriti & Vikriti</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">
+            Constitutional analysis – self-assessment tools + professional interpretation.
+          </p>
+          <div class="flex justify-between items-center mb-4 text-sm">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary">schedule</span> 6 weeks</span>
+            <span class="font-bold text-primary">₹ 9,900</span>
+          </div>
+          <button class="w-full py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary-dark transition">
+            Enroll Now
+          </button>
+        </div>
+      </div>
+ -->
+    </div>
+  </section>
+
+</main>
+
+
+
+<footer class="bg-gradient-to-b from-slate-950 to-slate-900 text-slate-300 pt-16 pb-12 px-5 sm:px-6 lg:px-8 relative overflow-hidden">
+  <!-- Very subtle background -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/3 via-transparent to-primary/3"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+      <!-- Brand & Contact -->
+      <div class="md:col-span-2 space-y-6">
+        <div class="flex items-center gap-3 group cursor-pointer">
+    <div class="flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+        <img 
+            src="./photos/logo-no-bg.png" 
+            alt="Excellence Ayurveda Academy Logo" 
+            class="h-10 w-auto sm:h-12 object-contain"
+        />
+    </div>
+    <div class="flex flex-col">
+        <h1 class="text-xl sm:text-2xl font-black tracking-tighter text-primary leading-none">
+            Excellence
+        </h1>
+        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400 mt-1">
+            Ayurveda Academy
+        </span>
+    </div>
+</div>
+
+        <div class="space-y-5 text-sm sm:text-base opacity-85">
+          <p class="flex items-start gap-3 leading-relaxed">
+            <span class="material-symbols-outlined text-primary shrink-0 mt-0.5 opacity-80">location_on</span>
+            <span>Near Dal Lake,<br>Srinagar, Jammu & Kashmir 190001, India</span>
+          </p>
+          <p class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary shrink-0 opacity-80">mail</span>
+            <a href="mailto:contact@Excellenceacademy.com" class="hover:text-primary transition-colors duration-500">contact@Excellenceacademy.com</a>
+          </p>
+          <p class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary shrink-0 opacity-80">call</span>
+            <a href="tel:+911942450000" class="hover:text-primary transition-colors duration-500">+91 194 245 0000</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-6 tracking-wide">Explore</h4>
+        <ul class="space-y-3.5 text-sm sm:text-base">
+          <li>
+            <a href="./contact.html" class="text-slate-300 hover:text-primary transition-colors duration-400 hover:translate-x-1 inline-flex items-center gap-2 opacity-90 hover:opacity-100">
+              Contact Us
+            </a>
+          </li>
+          <li>
+            <a href="./courses.html" class="text-slate-300 hover:text-primary transition-colors duration-400 hover:translate-x-1 inline-flex items-center gap-2 opacity-90 hover:opacity-100">
+              Courses
+            </a>
+          </li>
+          <li>
+            <a href="./ejournal.html" class="text-slate-300 hover:text-primary transition-colors duration-400 hover:translate-x-1 inline-flex items-center gap-2 opacity-90 hover:opacity-100">
+              E-Journal
+            </a>
+          </li>
+          <li>
+            <a href="./gallery.html" class="text-slate-300 hover:text-primary transition-colors duration-400 hover:translate-x-1 inline-flex items-center gap-2 opacity-90 hover:opacity-100">
+              Gallery
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Connect With Us + Social + Map -->
+      <div class="space-y-8">
+        <style>
+          /* Scoped subtle styles – ultra-gentle animations */
+          .social-icon {
+            position: relative;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .social-icon:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 6px 16px rgba(75,124,90,0.18);
+            border-color: rgba(75,124,90,0.4);
+            background: rgba(75,124,90,0.15);
+          }
+
+          .social-icon img {
+            width: 1.4rem;
+            height: 1.4rem;
+            filter: brightness(1.1) invert(0.95);
+            transition: all 0.45s ease;
+          }
+
+          .social-icon:hover img {
+            filter: brightness(1.4);
+            transform: scale(1.05);
+          }
+
+          /* Map preview – very subtle zoom & overlay */
+          .map-preview {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.875rem;
+            background: rgba(30,41,59,0.25);
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .map-preview:hover {
+            transform: scale(1.008) translateY(-2px);
+            box-shadow: 0 12px 30px rgba(75,124,90,0.22);
+          }
+
+          .map-preview img {
+            width: 100%;
+            height: 11rem;
+            object-fit: cover;
+            transition: all 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .map-preview:hover img {
+            transform: scale(1.04);
+            filter: brightness(1.08) contrast(1.05);
+          }
+
+          .map-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.25) 60%, transparent 100%);
+            opacity: 0.65;
+            transition: opacity 0.6s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 0.9rem;
+          }
+
+          .map-preview:hover .map-overlay {
+            opacity: 0.8;
+          }
+
+          .map-label {
+            background: rgba(75,124,90,0.85);
+            color: white;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+            transform: translateY(12px);
+            opacity: 0.6;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .map-preview:hover .map-label {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        </style>
+
+        <h4 class="text-white font-semibold text-lg tracking-wide">Connect With Us</h4>
+
+        <!-- Social Icons – ultra-subtle -->
+        <div class="flex flex-wrap gap-4 sm:gap-5">
+          <a href="#" aria-label="Instagram" class="social-icon">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2fDp81Eg8pLhjaSq3BHCX8iDLofpJ9bdzTB7QS3bkee7tJakUaapuFCa1P6ipSPdTcWXVGSJV8JL_0ig0ohKDE5ZuKPD-DQ4VvfiCx0xSBCdW9bYE4CobkE07URwgrx_Mt0QR-3NNyIwkEnTFcGNp7f0kiHV_3P-gCXp1zzuwmc7unXo_Z_RbrUr1czanK5JjwgVJE1N23npXEMAXPBuIMBybW07xVvxUitPuK9TF2EFpNZQmR8KwWLxnrhvOEt3coYQocHO0f0Q" alt="Instagram">
+          </a>
+          <a href="#" aria-label="Facebook" class="social-icon">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt55Mv2FIXZNw9F5fQXh4Ksy5Zhvdx7DkdxxqRvhsM6dkgTDrR50lL4Bzqi_luKDl9Hq_2wmKACPOtWMQx4uE0lvhNWMA3TAG9xpJU1RlkI5KDS5Vhr7FLXN948GGW1iuJlJj_b82GBHmIoK_fA29MMB92M5hPTnlFzc0FqGVeSWd9HvRVPguJTL97CNPiWY-3BFE5yYnMvugbRYw98ow6dpe1ntFU1FG2lpJpvYNVNyPUZjEFVwOr5ybs6YajWbW9A2DrSRQM5X0" alt="Facebook">
+          </a>
+          <a href="#" aria-label="YouTube" class="social-icon">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsHYOTEcvGXGIBJNgw6xls-3H9XlcvKaga-1CrqTCIIzToDIpU61JwBHAJoEUjd2NW2fxSMNq39J_-yxmvYFkOpqNVEb-HXfQzjVhqb1wLU_zpGsoqGgZwnSInrBhOveo7gDX6UHkLzoXKW_sTxH2AB8ppYNYrXbJflRNDwUu4gB78P7vmt7tM7-csOBqw7O_Hrgmo8zhBrDDLdZMOtRKWH5VbtLSGz4ItWaBQaHuVT_HDQARiXm-Io1tbpY-jWoMQ68gvg2PZ6nk" alt="YouTube">
+          </a>
+        </div>
+
+        <!-- Map Preview – very gentle -->
+        <div class="map-preview">
+          <img 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIpxtfZYpR-G1dYoHTBKi5BPd1wQPxKTo0ukdLQHM8Xbv7usQKa0wC88FSEtiyKUmW7jgNItlxQ5upLHm9d6gqPw_xsMIAJejeQEi7-DTuM2vZUKgiaRF_mJKMIJx-WMvHQMKTZ77hDLSuVsmSf39o6sbUrT84nfGcShrdnJ8EIEE4pVDhxpY6tuhj6hTHTrnhZD5vsaRzVsNpfeevKrEvMIEAodWaHDDTULwJS-1u6gb5BrOSjn-W1t1c-zJqx0Zu7Iw0RpOd9ko"
+            alt="Excellence Ayurveda Academy location near Dal Lake, Srinagar"
+            loading="lazy"
+          />
+          <div class="map-overlay">
+            <span class="map-label">Find Us in Srinagar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/8 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm opacity-70">
+      <p>© <span id="current-year"></span> Excellence Ayurveda Academy. All rights reserved.</p>
+      <div class="flex gap-6 sm:gap-8">
+        <a href="#" class="hover:text-primary transition-colors duration-400 hover:underline">Privacy Policy</a>
+        <a href="#" class="hover:text-primary transition-colors duration-400 hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiny JS for year -->
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</footer>
+
+
+</body>
+</html>

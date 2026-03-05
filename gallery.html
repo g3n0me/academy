@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+  <title>Gallery • Excellence Ayurveda Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,FILL@0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4b7c5a',
+            'primary-dark': '#3a6147',
+            'sage': '#a8c4b2',
+            'cream': '#f8f9f5',
+            'bg-light': '#fdfdfc',
+            'bg-dark': '#111714',
+          },
+          screens: { 'xs': '475px' },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    
+    /* Hide Scrollbars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Horizontal Snap Logic */
+    .snap-inline {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1.25rem;
+      padding-bottom: 2rem;
+      padding-top: 1rem;
+    }
+
+    /* Responsive Card Sizing */
+    .gallery-card {
+      scroll-snap-align: center;
+      flex: 0 0 82%; 
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      background: #eee;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @media (min-width: 640px) { .gallery-card { flex: 0 0 45%; scroll-snap-align: start; } }
+    @media (min-width: 1024px) { .gallery-card { flex: 0 0 30%; } }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      transition: transform 1.2s ease;
+      cursor: zoom-in;
+    }
+    #mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#mobile-menu.open {
+  transform: translateX(0);
+  pointer-events: auto;
+  opacity: 1;
+}
+    .gallery-card:hover img { transform: scale(1.1); }
+
+    /* Reveal Animation States */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Staggered Item Logic */
+    .stagger-item { opacity: 0; transform: translateX(20px); transition: all 0.6s ease-out; }
+    .reveal.active .stagger-item { opacity: 1; transform: translateX(0); }
+
+    
+  </style>
+</head>
+<body class="bg-cream dark:bg-bg-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- ========================
+     NAVIGATION + MOBILE MENU
+     ======================== -->
+<nav class="fixed top-0 left-0 right-0 z-[100] bg-white dark:bg-slate-900 border-b border-primary/10 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center gap-3 group cursor-pointer">
+      <div class="flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+        <img 
+          src="./photos/logo-no-bg.png" 
+          alt="Excellence Ayurveda Academy Logo" 
+          class="h-10 w-auto sm:h-12 object-contain"
+        />
+      </div>
+      <div class="flex flex-col">
+        <h1 class="text-xl sm:text-2xl font-black tracking-tighter text-primary leading-none">
+          Excellence
+        </h1>
+        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400 mt-1">
+          Ayurveda Academy
+        </span>
+      </div>
+    </div>
+
+    <!-- Desktop menu -->
+    <div class="hidden lg:flex items-center gap-8">
+     <a class="text-sm font-semibold hover:text-primary transition-colors" href="./index.html">Home</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./gallery.html">Gallery</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./ejournal.html">Ejournal</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./courses.html">Courses</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./doctors.html">Econsultation</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="./contact.html">Contact Us</a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <div class="flex items-center gap-4">
+      <button id="menu-toggle" class="lg:hidden text-primary p-2 focus:outline-none z-[120]">
+        <span id="menu-icon" class="material-symbols-outlined text-3xl transition-transform duration-300">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile overlay menu -->
+  <div id="mobile-menu" class="fixed inset-0 w-full h-screen bg-white dark:bg-slate-900 z-[110] flex flex-col p-8 pt-28 pointer-events-none opacity-0 translate-x-full transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]">
+    <nav class="flex flex-col gap-6">
+      <a class="text-2xl font-black text-slate-900 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./index.html">
+                Home <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-900 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./gallery.html">
+                Gallery <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-800 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./ejournal.html">
+                Ejournal <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-800 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./courses.html">
+                Courses <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-800 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./doctors.html">
+                Econsultation <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+            <a class="text-2xl font-black text-slate-800 dark:text-white border-b border-slate-100 pb-4 flex justify-between items-center group" href="./contact.html">
+                Contact Us <span class="material-symbols-outlined opacity-30 group-hover:translate-x-2 transition-transform">chevron_right</span>
+            </a>
+    </nav>
+    
+    <div class="mt-auto py-12 text-center sm:text-left">
+      <p class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-2">Heritage Partner</p>
+      <p class="text-base text-slate-500 font-semibold italic">Satyam Ayurvedics</p>
+      <p class="text-slate-400 text-xs mt-1 uppercase tracking-wider">Quality Since 1958</p>
+    </div>
+  </div>
+</nav>
+
+<!-- =============================================
+     JAVASCRIPT for mobile menu toggle
+     ============================================= -->
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon   = document.getElementById('menu-icon');
+  const body       = document.body;
+
+  if (menuToggle && mobileMenu && menuIcon) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+
+      if (isOpen) {
+        menuIcon.textContent = 'close';
+        menuIcon.style.transform = 'rotate(90deg)';
+        body.style.overflow = 'hidden';
+      } else {
+        menuIcon.textContent = 'menu';
+        menuIcon.style.transform = 'rotate(0deg)';
+        body.style.overflow = '';
+      }
+    });
+
+    // Close menu when clicking any link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuIcon.textContent = 'menu';
+        menuIcon.style.transform = 'rotate(0deg)';
+        body.style.overflow = '';
+      });
+    });
+  }
+</script>
+
+  <header class="pt-32 pb-12 sm:pt-48 sm:pb-24 px-6 text-center reveal">
+    <div class="max-w-4xl mx-auto">
+      <span class="inline-block px-4 py-1.5 mb-6 text-[10px] font-black tracking-[0.3em] text-primary uppercase bg-primary/10 rounded-full">Visual Archives</span>
+      <h1 class="text-4xl xs:text-5xl sm:text-7xl font-black leading-[1.1] mb-8">
+        Moments of <span class="text-primary">Quiet</span> Awakening
+      </h1>
+      <p class="text-slate-500 dark:text-slate-400 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed">
+        Swipe through our curated seasons—from the herb-rich mornings in the garden to the silent meditation retreats by the lake.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto pb-32 space-y-24">
+    
+    <section class="reveal">
+      <div class="px-6 sm:px-12 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-black">ANCIENT WISDOM 2025 Lucknow</h2>
+          <p class="text-primary font-bold mt-1 uppercase text-xs tracking-widest">Spring / Summer 2025</p>
+        </div>
+        <div class="flex gap-2">
+           <div class="w-10 h-1 border border-primary/20 rounded-full overflow-hidden"><div class="bg-primary h-full w-1/3"></div></div>
+           <span class="text-[10px] font-bold opacity-40 uppercase">Swipe to view</span>
+        </div>
+      </div>
+
+      <div class="snap-inline no-scrollbar px-6 sm:px-12">
+        <div class="gallery-card stagger-item" style="transition-delay: 100ms;">
+          <img src="./gallery/ancientwisdom/161.webp" class="gallery-trigger" alt="Herbal Morning">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 200ms;">
+          <img src="./gallery/ancientwisdom/73.webp" class="gallery-trigger" alt="Fresh Tulsi">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/114.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/116.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/123.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/133.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/141.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/147.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/163.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/180.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/181.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/207.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/ancientwisdom/208.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+
+        <div class="gallery-card stagger-item" style="transition-delay: 400ms;">
+          <img src="./gallery/ancientwisdom/98.webp" class="gallery-trigger" alt="Wildflowers">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+        <section class="reveal">
+      <div class="px-6 sm:px-12 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-black">Ayurveda Day 2022</h2>
+          <p class="text-primary font-bold mt-1 uppercase text-xs tracking-widest">Spring / Summer 2022</p>
+        </div>
+        <div class="flex gap-2">
+           <div class="w-10 h-1 border border-primary/20 rounded-full overflow-hidden"><div class="bg-primary h-full w-1/3"></div></div>
+           <span class="text-[10px] font-bold opacity-40 uppercase">Swipe to view</span>
+        </div>
+      </div>
+
+      <div class="snap-inline no-scrollbar px-6 sm:px-12">
+        <div class="gallery-card stagger-item" style="transition-delay: 100ms;">
+          <img src="./gallery/AyurvedaDay/2.webp" class="gallery-trigger" alt="Herbal Morning">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 200ms;">
+          <img src="./gallery/AyurvedaDay/10.webp" class="gallery-trigger" alt="Fresh Tulsi">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/12.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/16.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/30.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/35.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <!-- <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/38.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div> -->
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/41.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/43.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/48.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/50.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/55.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+        <div class="gallery-card stagger-item" style="transition-delay: 300ms;">
+          <img src="./gallery/AyurvedaDay/58.webp" class="gallery-trigger" alt="Drying Herbs">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+
+        <div class="gallery-card stagger-item" style="transition-delay: 400ms;">
+          <img src="./gallery/AyurvedaDay/69.webp" class="gallery-trigger" alt="Wildflowers">
+          <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+            <p class="text-white font-bold"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="fixed inset-0 bg-black/98 backdrop-blur-2xl hidden z-[100] flex-col items-center justify-center p-4">
+    <button id="close-lightbox" class="absolute top-6 right-6 text-white/50 hover:text-white transition-colors">
+      <span class="material-icons-outlined text-5xl">close</span>
+    </button>
+    <img id="lightbox-img" src="" class="max-w-full max-h-[80vh] rounded-2xl shadow-2xl object-contain transform scale-95 transition-transform duration-500" alt="">
+    <p id="lightbox-cap" class="text-white mt-8 text-xl font-bold italic tracking-wide"></p>
+  </div>
+
+  <button id="btt" class="fixed bottom-6 right-6 bg-primary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center opacity-0 translate-y-10 transition-all duration-500 hover:scale-110 z-50">
+    <span class="material-icons-outlined">north</span>
+  </button>
+
+  <script>
+    // Reveal On Scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Navbar & Back to Top Logic – FIXED null error
+    const nav = document.querySelector('nav.fixed.top-0'); // better selector
+    const btt = document.getElementById('btt');
+
+    window.onscroll = () => {
+      if (window.scrollY > 80) {
+        nav?.classList.add('h-14', 'shadow-xl');
+        nav?.classList.remove('h-20');
+        btt?.classList.replace('opacity-0', 'opacity-100');
+        btt?.classList.replace('translate-y-10', 'translate-y-0');
+      } else {
+        nav?.classList.remove('h-14', 'shadow-xl');
+        nav?.classList.add('h-20');
+        btt?.classList.replace('opacity-100', 'opacity-0');
+        btt?.classList.replace('translate-y-0', 'translate-y-10');
+      }
+    };
+
+    btt.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+
+
+    // ────────────────────────────────────────────────
+    // FIXED LIGHTBOX – now using event delegation
+    // ────────────────────────────────────────────────
+    function openLightbox(img) {
+      const lb     = document.getElementById('lightbox');
+      const lbImg  = document.getElementById('lightbox-img');
+      const lbCap  = document.getElementById('lightbox-cap');
+
+      if (!lb || !lbImg) return;
+
+      lbImg.src = img.src;
+      lbCap.textContent = img.alt || '';  // use alt as caption
+
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+
+      setTimeout(() => lbImg.classList.remove('scale-95'), 20);
+    }
+
+    function closeLightbox() {
+      const lb    = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+
+      if (lbImg) lbImg.classList.add('scale-95');
+      setTimeout(() => {
+        if (lb) {
+          lb.classList.remove('flex');
+          lb.classList.add('hidden');
+        }
+      }, 300);
+    }
+
+    // Click anywhere in document → check if it's an image
+    document.addEventListener('click', function(e) {
+      const img = e.target.closest('.gallery-trigger');
+      if (img) {
+        openLightbox(img);
+      }
+    });
+
+    // Close handlers
+    document.getElementById('close-lightbox')?.addEventListener('click', closeLightbox);
+    document.getElementById('lightbox')?.addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+  </script>
+
+
+
+
+
+<footer class="bg-gradient-to-b from-slate-950 to-slate-900 text-slate-300 pt-16 pb-12 px-5 sm:px-6 lg:px-8 relative overflow-hidden">
+  <!-- Very subtle background -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/3 via-transparent to-primary/3"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+      <!-- Brand & Contact -->
+      <div class="md:col-span-2 space-y-6">
+        <div class="flex items-center gap-3 group cursor-pointer">
+    <div class="flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+        <img 
+            src="./photos/logo-no-bg.png" 
+            alt="Excellence Ayurveda Academy Logo" 
+            class="h-10 w-auto sm:h-12 object-contain"
+        />
+    </div>
+    <div class="flex flex-col">
+        <h1 class="text-xl sm:text-2xl font-black tracking-tighter text-primary leading-none">
+            Excellence
+        </h1>
+        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400 mt-1">
+            Ayurveda Academy
+        </span>
+    </div>
+</div>
+
+        <div class="space-y-5 text-sm sm:text-base opacity-85">
+          <p class="flex items-start gap-3 leading-relaxed">
+            <span class="material-symbols-outlined text-primary shrink-0 mt-0.5 opacity-80">location_on</span>
+            <span>Near Dal Lake,<br>Srinagar, Jammu & Kashmir 190001, India</span>
+          </p>
+          <p class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary shrink-0 opacity-80">mail</span>
+            <a href="mailto:contact@Excellenceacademy.com" class="hover:text-primary transition-colors duration-500">contact@Excellenceacademy.com</a>
+          </p>
+          <p class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary shrink-0 opacity-80">call</span>
+            <a href="tel:+911942450000" class="hover:text-primary transition-colors duration-500">+91 194 245 0000</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-6 tracking-wide">Explore</h4>
+        <ul class="space-y-3.5 text-sm sm:text-base">
+          <li>
+            <a href="./contact.html" class="text-slate-300 hover:text-primary transition-colors duration-400 hover:translate-x-1 inline-flex items-center gap-2 opacity-90 hover:opacity-100">
+              Contact Us
+            </a>
+          </li>
+          <li>
+            <a href="./courses.html" class="text-slate-300 hover:text-primary transition-colors duration-400 hover:translate-x-1 inline-flex items-center gap-2 opacity-90 hover:opacity-100">
+              Courses
+            </a>
+          </li>
+          <li>
+            <a href="./ejournal.html" class="text-slate-300 hover:text-primary transition-colors duration-400 hover:translate-x-1 inline-flex items-center gap-2 opacity-90 hover:opacity-100">
+              E-Journal
+            </a>
+          </li>
+          <li>
+            <a href="./gallery.html" class="text-slate-300 hover:text-primary transition-colors duration-400 hover:translate-x-1 inline-flex items-center gap-2 opacity-90 hover:opacity-100">
+              Gallery
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Connect With Us + Social + Map -->
+      <div class="space-y-8">
+        <style>
+          /* Scoped subtle styles – ultra-gentle animations */
+          .social-icon {
+            position: relative;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .social-icon:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 6px 16px rgba(75,124,90,0.18);
+            border-color: rgba(75,124,90,0.4);
+            background: rgba(75,124,90,0.15);
+          }
+
+          .social-icon img {
+            width: 1.4rem;
+            height: 1.4rem;
+            filter: brightness(1.1) invert(0.95);
+            transition: all 0.45s ease;
+          }
+
+          .social-icon:hover img {
+            filter: brightness(1.4);
+            transform: scale(1.05);
+          }
+
+          /* Map preview – very subtle zoom & overlay */
+          .map-preview {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.875rem;
+            background: rgba(30,41,59,0.25);
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .map-preview:hover {
+            transform: scale(1.008) translateY(-2px);
+            box-shadow: 0 12px 30px rgba(75,124,90,0.22);
+          }
+
+          .map-preview img {
+            width: 100%;
+            height: 11rem;
+            object-fit: cover;
+            transition: all 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .map-preview:hover img {
+            transform: scale(1.04);
+            filter: brightness(1.08) contrast(1.05);
+          }
+
+          .map-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.25) 60%, transparent 100%);
+            opacity: 0.65;
+            transition: opacity 0.6s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 0.9rem;
+          }
+
+          .map-preview:hover .map-overlay {
+            opacity: 0.8;
+          }
+
+          .map-label {
+            background: rgba(75,124,90,0.85);
+            color: white;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+            transform: translateY(12px);
+            opacity: 0.6;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .map-preview:hover .map-label {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        </style>
+
+        <h4 class="text-white font-semibold text-lg tracking-wide">Connect With Us</h4>
+
+        <!-- Social Icons – ultra-subtle -->
+        <div class="flex flex-wrap gap-4 sm:gap-5">
+          <a href="#" aria-label="Instagram" class="social-icon">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2fDp81Eg8pLhjaSq3BHCX8iDLofpJ9bdzTB7QS3bkee7tJakUaapuFCa1P6ipSPdTcWXVGSJV8JL_0ig0ohKDE5ZuKPD-DQ4VvfiCx0xSBCdW9bYE4CobkE07URwgrx_Mt0QR-3NNyIwkEnTFcGNp7f0kiHV_3P-gCXp1zzuwmc7unXo_Z_RbrUr1czanK5JjwgVJE1N23npXEMAXPBuIMBybW07xVvxUitPuK9TF2EFpNZQmR8KwWLxnrhvOEt3coYQocHO0f0Q" alt="Instagram">
+          </a>
+          <a href="#" aria-label="Facebook" class="social-icon">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt55Mv2FIXZNw9F5fQXh4Ksy5Zhvdx7DkdxxqRvhsM6dkgTDrR50lL4Bzqi_luKDl9Hq_2wmKACPOtWMQx4uE0lvhNWMA3TAG9xpJU1RlkI5KDS5Vhr7FLXN948GGW1iuJlJj_b82GBHmIoK_fA29MMB92M5hPTnlFzc0FqGVeSWd9HvRVPguJTL97CNPiWY-3BFE5yYnMvugbRYw98ow6dpe1ntFU1FG2lpJpvYNVNyPUZjEFVwOr5ybs6YajWbW9A2DrSRQM5X0" alt="Facebook">
+          </a>
+          <a href="#" aria-label="YouTube" class="social-icon">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsHYOTEcvGXGIBJNgw6xls-3H9XlcvKaga-1CrqTCIIzToDIpU61JwBHAJoEUjd2NW2fxSMNq39J_-yxmvYFkOpqNVEb-HXfQzjVhqb1wLU_zpGsoqGgZwnSInrBhOveo7gDX6UHkLzoXKW_sTxH2AB8ppYNYrXbJflRNDwUu4gB78P7vmt7tM7-csOBqw7O_Hrgmo8zhBrDDLdZMOtRKWH5VbtLSGz4ItWaBQaHuVT_HDQARiXm-Io1tbpY-jWoMQ68gvg2PZ6nk" alt="YouTube">
+          </a>
+        </div>
+
+        <!-- Map Preview – very gentle -->
+        <div class="map-preview">
+          <img 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIpxtfZYpR-G1dYoHTBKi5BPd1wQPxKTo0ukdLQHM8Xbv7usQKa0wC88FSEtiyKUmW7jgNItlxQ5upLHm9d6gqPw_xsMIAJejeQEi7-DTuM2vZUKgiaRF_mJKMIJx-WMvHQMKTZ77hDLSuVsmSf39o6sbUrT84nfGcShrdnJ8EIEE4pVDhxpY6tuhj6hTHTrnhZD5vsaRzVsNpfeevKrEvMIEAodWaHDDTULwJS-1u6gb5BrOSjn-W1t1c-zJqx0Zu7Iw0RpOd9ko"
+            alt="Excellence Ayurveda Academy location near Dal Lake, Srinagar"
+            loading="lazy"
+          />
+          <div class="map-overlay">
+            <span class="map-label">Find Us in Srinagar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/8 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-sm opacity-70">
+      <p>© <span id="current-year"></span> Excellence Ayurveda Academy. All rights reserved.</p>
+      <div class="flex gap-6 sm:gap-8">
+        <a href="#" class="hover:text-primary transition-colors duration-400 hover:underline">Privacy Policy</a>
+        <a href="#" class="hover:text-primary transition-colors duration-400 hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiny JS for year -->
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</footer>
+
+
+
+
+
+  
+</body>
+</html>
